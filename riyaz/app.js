@@ -481,6 +481,53 @@ function getAudioContext() {
   return audioContext;
 }
 
+function trimAudioOnset(buffer, note, context) {
+  const samples = buffer.getChannelData(0);
+  let peak = 0;
+  for (const sample of samples) {
+    peak = Math.max(peak, Math.abs(sample));
+  }
+  if (peak === 0) {
+    throw new Error(`The ${SWARAS[note.symbol]} recording contains no audio.`);
+  }
+
+  const hasLongSwell = note.octaveShift === 0 && ["S", "M"].includes(note.symbol);
+  const onsetRatio = hasLongSwell ? 0.12 : 0.005;
+  const threshold = Math.max(1 / 32768, Math.round(peak * 32768 * onsetRatio) / 32768);
+  const windowSize = Math.max(1, Math.floor(buffer.sampleRate / 200));
+  let onset = -1;
+
+  for (let windowStart = 0; windowStart < samples.length; windowStart += windowSize) {
+    const windowEnd = Math.min(windowStart + windowSize, samples.length);
+    let windowPeak = 0;
+    for (let index = windowStart; index < windowEnd; index += 1) {
+      windowPeak = Math.max(windowPeak, Math.abs(samples[index]));
+    }
+    if (windowPeak >= threshold) {
+      onset = windowStart;
+      break;
+    }
+  }
+  if (onset < 0) {
+    throw new Error(`The ${SWARAS[note.symbol]} recording has no detectable audio onset.`);
+  }
+
+  const trimStart = Math.max(0, onset - Math.floor(buffer.sampleRate * 0.003));
+  if (trimStart === 0) {
+    return buffer;
+  }
+
+  const trimmed = context.createBuffer(
+    buffer.numberOfChannels,
+    buffer.length - trimStart,
+    buffer.sampleRate
+  );
+  for (let channel = 0; channel < buffer.numberOfChannels; channel += 1) {
+    trimmed.getChannelData(channel).set(buffer.getChannelData(channel).subarray(trimStart));
+  }
+  return trimmed;
+}
+
 async function loadSample(note, context) {
   const sampleKey = `${note.symbol}:${note.octaveShift}`;
   const filename = NOTE_SAMPLE_FILES[sampleKey];
@@ -497,7 +544,8 @@ async function loadSample(note, context) {
         }
         return response.arrayBuffer();
       })
-      .then((data) => context.decodeAudioData(data));
+      .then((data) => context.decodeAudioData(data))
+      .then((buffer) => trimAudioOnset(buffer, note, context));
     sampleCache.set(sampleKey, samplePromise);
   }
   return sampleCache.get(sampleKey);
