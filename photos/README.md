@@ -6,6 +6,7 @@ Current image files:
 
 - `animal.png` — small top-left avatar
 - `professional.jpg` — professional portrait in the hero
+- `morgan-stanley.jpg` — Morgan Stanley album
 - `american-express-1.jpg.jpg` — American Express album
 - `arb-trading-group-1.jpg` — ARB Trading Group album
 - `college-1.jpg` through `college-4.jpg` — College album
@@ -13,6 +14,6 @@ Current image files:
 
 `college-3.HEIC` is the original of the third college image. Use the generated `college-3.jpg` copy for the website so it displays in common browsers; keep the original if you want.
 
-The Morgan Stanley album has empty slots until you add matching photos. The American Express and ARB albums each have a second empty slot. To add more images to an album, add the next numbered file and extend its image list in `index.html`.
+The Morgan Stanley, American Express, and ARB albums each have an empty second slot. To add more images to an album, add the next numbered file and extend its image list in `index.html`.
 
 When publishing, upload this entire folder alongside `index.html`, `styles.css`, and `script.js`. Visitors can view the albums but cannot upload or edit photos through the website.

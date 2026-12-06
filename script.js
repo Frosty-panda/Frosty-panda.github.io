@@ -34,7 +34,21 @@ for (const image of document.querySelectorAll(".profile-photo, .hero-photo, .pho
   };
 
   image.addEventListener("load", showImage);
+  image.addEventListener("error", () => {
+    image.hidden = true;
+  });
+  image.hidden = false;
   if (image.complete && image.naturalWidth > 0) {
     showImage();
   }
+}
+
+for (const album of document.querySelectorAll(".photo-album")) {
+  album.addEventListener("toggle", () => {
+    if (album.open) {
+      for (const image of album.querySelectorAll(".photo-image")) {
+        image.loading = "eager";
+      }
+    }
+  });
 }
