@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080a11">
+    <meta name="description" content="SaReGa browser-based Riyaz practice with Alankar and Palte exercises.">
+    <title>SaReGa | Riyaz Practice</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="back-link" href="/">← Amber's resume</a>
+      <div>
+        <p class="eyebrow">Daily Riyaz</p>
+        <h1>SaReGa</h1>
+      </div>
+      <p class="intro">A focused space for your singing practice</p>
+    </header>
+
+    <main class="app-shell">
+      <nav class="tabs" aria-label="SaReGa sections">
+        <button class="tab-button is-active" id="practice-tab" type="button" aria-selected="true">Practice</button>
+        <button class="tab-button" id="library-tab" type="button" aria-selected="false">Exercise library</button>
+      </nav>
+
+      <section id="practice-panel" class="panel">
+        <div class="exercise-picker">
+          <label for="practice-exercise">Choose exercise</label>
+          <select id="practice-exercise"></select>
+        </div>
+
+        <article class="card summary-card">
+          <h2 id="active-title">Loading exercises…</h2>
+          <div id="sequence-preview" class="sequence-preview" aria-label="Exercise notation"></div>
+          <p id="playback-status" class="playback-status" role="status" aria-live="polite">Ready to play</p>
+        </article>
+
+        <section class="card notes-card" aria-labelledby="notes-heading">
+          <div class="section-heading">
+            <div>
+              <h2 id="notes-heading">Notes</h2>
+              <p>Select a row, then stretch or shorten its hold.</p>
+            </div>
+            <div class="stretch-controls">
+              <button id="stretch-note" type="button">Stretch +0.25</button>
+              <button id="shorten-note" type="button">Shorten -0.25</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Notation</th><th scope="col">Swara</th><th scope="col">Hold (beats)</th></tr>
+              </thead>
+              <tbody id="note-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card playback-controls" aria-label="Playback settings">
+          <label class="control">
+            <span>Tempo <small>BPM (30-240)</small></span>
+            <input id="tempo" type="number" min="30" max="240" value="80">
+          </label>
+          <label class="control">
+            <span>Direction</span>
+            <select id="direction">
+              <option>Forward</option>
+              <option>Reverse</option>
+              <option>Up &amp; back</option>
+            </select>
+          </label>
+          <label class="control">
+            <span>Repeat</span>
+            <input id="repeat-count" type="number" min="1" max="50" value="1">
+          </label>
+          <label class="loop-control">
+            <input id="loop-playback" type="checkbox">
+            <span>Loop until Stop</span>
+          </label>
+          <div class="playback-buttons">
+            <button id="play" class="primary-button" type="button">Play exercise</button>
+            <button id="stop" type="button">Stop</button>
+            <span id="practice-message" class="message" aria-live="polite"></span>
+          </div>
+        </section>
+      </section>
+
+      <section id="library-panel" class="panel" hidden>
+        <div class="library-layout">
+          <aside class="card library-list">
+            <label for="exercise-search">Find an exercise</label>
+            <input id="exercise-search" type="search" placeholder="Search by name or section">
+            <select id="exercise-list" size="14" aria-label="Exercises"></select>
+          </aside>
+          <section class="card editor-card" aria-labelledby="editor-heading">
+            <h2 id="editor-heading">Create or edit</h2>
+            <label for="exercise-title">Exercise name</label>
+            <input id="exercise-title" type="text" maxlength="80" placeholder="Name your exercise">
+            <div class="editor-heading">
+              <label for="notation-editor">Swaras</label>
+              <button id="insert-pause" type="button">Insert Pause</button>
+            </div>
+            <textarea id="notation-editor" rows="8" spellcheck="false" placeholder="S R G M P D N S1"></textarea>
+            <p class="help-text">Use <code>S R G M P D N</code>, octave forms such as <code>N0</code> and <code>S1</code>, holds such as <code>G:2</code>, or silence with <code>Pause</code>. Repeat a group with <code>(S R G)x6</code>.</p>
+            <div class="editor-actions">
+              <button id="save-exercise" class="primary-button" type="button">Save exercise</button>
+              <button id="new-exercise" type="button">New</button>
+              <button id="delete-exercise" class="danger-button" type="button" disabled>Delete</button>
+            </div>
+            <p id="library-message" class="message" aria-live="polite"></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <a href="/">← Back to resume</a>
+      <span>Audio plays in your browser. Personal exercises are saved on this device.</span>
+    </footer>
+  </body>
+</html>
