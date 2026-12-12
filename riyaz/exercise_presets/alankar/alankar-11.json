@@ -1,5 +1,5 @@
 {
   "title": "Alankar 11",
   "section": "Alankar",
-  "notation": "(S R G R)x6 S R G M M P:2 (R G M G)x6 R G M P D:2 (G M P M)x6 G M P D N:2 (M P D P)x6 M P D N S1:2 (S1 N D N)x6 S1 N D P M (N D P D)x6 N D P M G (D P M P)x6 D P M G R (P M G M)x6 P M G R S"
+  "notation": "(S R G R)x6 S R G M P:2 (R G M G)x6 R G M P D:2 (G M P M)x6 G M P D N:2 (M P D P)x6 M P D N S1:2 (S1 N D N)x6 S1 N D P M:2 (N D P D)x6 N D P M G:2 (D P M P)x6 D P M G R:2 (P M G M)x6 P M G R S:2"
 }
